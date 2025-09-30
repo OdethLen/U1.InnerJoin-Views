@@ -6,29 +6,12 @@ namespace U1.InnerJoin_Views
     public partial class Form1 : Form
     {
         string stringConnection;
-        Dictionary<int, string> vistas;
 
         public Form1()
         {
             InitializeComponent();
             stringConnection = @"Server=localhost\SQLEXPRESS;Database=AdventureWorks2022;Trusted_Connection=True;TrustServerCertificate=true;";
-            // Diccionario: número -> nombre de vista
-            vistas = new Dictionary<int, string>()
-            {
-                {1, "EmpleadoDepartamento"},
-                {2, "NumeroTelefono"},
-                {3, "NumeroTelefonoSimple"},
-                {4, "HistorialEmpleadoDepartamento"},
-                {5, "DireccionesNegocio"},
-                {6, "PersonaCorreo"},
-                {7, "ProductoSubcategoria"},
-                {8, "DireccionEstado"},
-                {9, "ClienteOrden"},
-                {10, "TipoCambioMoneda"}
-            };
-
-            // Cargar números en ComboBox
-            for (int i = 1; i <= vistas.Count; i++)
+            for (int i = 1; i <= 10; i++)
             {
                 cbxNumbers.Items.Add(i);
             }
@@ -46,7 +29,25 @@ namespace U1.InnerJoin_Views
             }
 
             int selectedNumber = Convert.ToInt32(cbxNumbers.SelectedItem);
-            string selectedView = vistas[selectedNumber];
+            string selectedView = "";
+
+            // Elegir la vista según el número
+            switch (selectedNumber)
+            {
+                case 1: selectedView = "EmpleadoDepartamento"; break;
+                case 2: selectedView = "NumeroTelefono"; break;
+                case 3: selectedView = "NumeroTelefonoSimple"; break;
+                case 4: selectedView = "HistorialEmpleadoDepartamento"; break;
+                case 5: selectedView = "DireccionesNegocio"; break;
+                case 6: selectedView = "PersonaCorreo"; break;
+                case 7: selectedView = "ProductoSubcategoria"; break;
+                case 8: selectedView = "DireccionEstado"; break;
+                case 9: selectedView = "ClienteOrden"; break;
+                case 10: selectedView = "TipoCambioMoneda"; break;
+                default:
+                    MessageBox.Show("Número no válido.");
+                    return;
+            }
 
             using (SqlConnection connection = new SqlConnection(stringConnection))
             {
